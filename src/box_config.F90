@@ -455,6 +455,10 @@ contains
     !! Reads the box model configuration from a user-provided namelist file and
     !! stores the configuration in a box_config_type type.
 
+    !! The default behaviour for checking input files is true - perform the
+    !! check unless specified otherwise. The checks are whether the file
+    !! exists
+
     use box_debug_mod, only: is_debug_level
     use box_err_codes_mod, only: box_errcode_config_namelist
     use ukca_missing_data_mod, only: imdi
@@ -1103,7 +1107,7 @@ contains
       l_offline_photol
 
 
-    if (present(check_input_files)) then
+    if(present(check_input_files)) then
       l_check_input_files = check_input_files
     else
       l_check_input_files = .true.

@@ -64,11 +64,7 @@ program ukca_get_inputs_main
 
     case('--output', '-o')
       call next_argument(i, arg)
-      read(arg, *, iostat=iostat) output_file
-      if(iostat /= 0) then
-        write(err_msg, "(2A)") "Invalid output file: ", trim(arg)
-        call report_usage_error(err_msg)
-      endif
+      output_file = trim(arg)
 
     case default
       if(arg(1:1) == '-') then
@@ -116,26 +112,26 @@ program ukca_get_inputs_main
 
 contains
 
-  subroutine next_argument(index, value)
+  subroutine next_argument(arg_index, value)
 
     !! Advance past an option and read its value, stopping with an error if
     !! the option is the last argument.
 
     !> Index of the option; on return, the index of its value
-    integer, intent(inout) :: index
+    integer, intent(inout) :: arg_index
     !> The option's value
     character(len=256), intent(out) :: value
     !> The option itself, for the error message
     character(len=256) :: option
 
-    call get_command_argument(index, option)
-    if(index == command_argument_count()) then
+    call get_command_argument(arg_index, option)
+    if(arg_index == command_argument_count()) then
       write(err_msg, "(2A)") trim(option), " option requires a value"
       call report_usage_error(err_msg)
     endif
 
-    index = index + 1
-    call get_command_argument(index, value)
+    arg_index = arg_index + 1
+    call get_command_argument(arg_index, value)
 
   endsubroutine next_argument
 
@@ -157,15 +153,11 @@ contains
     !! Print the command line usage.
     call umPrint("Usage: ukca_get_inputs <namelist_file> " // &
       "[--debug <level>] [--output <file>]", src=prog_name)
-    call umPrint("The namelist's IO section names the other input files; "// &
-                 "relative paths are relative to the namelist's folder.", &
-                 src=prog_name)
     call umPrint("Debug levels: 0=off, 1=info, 2=detailed, 3=verbose", &
                  src=prog_name)
-    call umPrint("Output file for required inputs: " // trim(output_file), &
+    call umPrint("Output: optional output file for required inputs", &
                  src=prog_name)
 
   endsubroutine print_usage
 
-
-end program ukca_get_inputs_main
+endprogram ukca_get_inputs_main

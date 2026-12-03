@@ -84,12 +84,8 @@ contains
     call get_envgroup_varnames()
 
     ! write the required inputs to a file
-    call umPrint("Writing required inputs to file: " // trim(output_file), &
-                 src=mod_name)
     call write_required_inputs(output_file, namelist_path)
 
-    ! create an output file that contains information on all the required
-    ! inputs - tracers, env fields and non-transported prognostic variables
     call umPrint("Ending Get Inputs shell", src=mod_name)
 
   endsubroutine get_inputs_shell

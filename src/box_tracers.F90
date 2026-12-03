@@ -20,7 +20,7 @@ module box_tracer_mod
 
   !> Pointer to an array containing the names of the tracer variables.
   character(len=ukca_maxlen_fieldname), pointer, public, protected :: &
-    tracer_varnames(:)
+    tracer_varnames(:) => null()
   !> Allocatable array to hold the values of the tracer variables. The
   !> dimensions are (row_length, rows, model_levels, num_tracers).
   real, allocatable, public :: tracer_ukca(:, :, :, :)
@@ -39,7 +39,9 @@ contains
     !! Retrieve the list of tracer variable names from the UKCA API and store
     !! them in the tracer_varnames pointer.
 
-    !> The error code returned by the UKCA API call.
+    use box_err_codes_mod, only: box_errcode_tracer_varnames_not_assoc
+
+    !> The error code for error reporting - can be returned from ukca api
     integer :: err_code
     !> Loop index
     integer :: i
@@ -49,6 +51,9 @@ contains
     !> The routine name for error reporting returned from
     !> ukca_get_tracer_varlist.
     character(len=ukca_maxlen_procname) :: err_routine
+    !> Routine name
+    character(len=ukca_maxlen_procname), parameter :: &
+      routine = mod_name//":get_tracer_varnames"
 
     ! Initialise list pointer for safety
     nullify(tracer_varnames)
@@ -61,6 +66,12 @@ contains
 
     if(err_code /= 0) then
       call ereport(err_routine, err_code, err_msg)
+    endif
+
+    if(.not. associated(tracer_varnames)) then
+      err_code = box_errcode_tracer_varnames_not_assoc
+      err_msg = "Failed to retrieve tracer variable names from UKCA API"
+      call ereport(routine, err_code, err_msg)
     endif
 
     ! public variable

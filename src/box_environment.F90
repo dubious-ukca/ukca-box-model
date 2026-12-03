@@ -427,10 +427,10 @@ module box_environment_mod
 
   endtype box_environment_type
 
-  !> Pointer to an array containing the names of the environment variables.
+  !> Array containing the names of the environment variables.
   character(len=ukca_maxlen_fieldname), allocatable, public, protected :: &
     env_varnames(:)
-  !> Pointer to an array containing the groups of the environment variables.
+  !> Array containing the groups of the environment variables.
   character(len=ukca_maxlen_fieldname), allocatable, public, protected :: &
     env_groups(:)
 
@@ -2489,8 +2489,6 @@ contains
     integer :: num_env_varnames
     !> index for filling the environment variable names array
     integer :: starting_index
-    !> loop index
-    integer :: i
 
     err_code = 0
 
@@ -2570,124 +2568,100 @@ contains
     ! populate env_varnames and env_groups for each type of variable
     starting_index = 0
     if(associated(varnames_scalar_real_ptr)) then
-      do i = 1, size(varnames_scalar_real_ptr)
-        env_varnames(starting_index + i) = varnames_scalar_real_ptr(i)
-        env_groups(starting_index + i) = "scalar_real"
-      enddo
-      starting_index = starting_index + size(varnames_scalar_real_ptr)
+      call append_env_group(starting_index, varnames_scalar_real_ptr, &
+        "scalar_real")
     endif
 
     if(associated(varnames_flat_integer_ptr)) then
-      do i = 1, size(varnames_flat_integer_ptr)
-        env_varnames(starting_index + i) = varnames_flat_integer_ptr(i)
-        env_groups(starting_index + i) = "flat_integer"
-      enddo
-      starting_index = starting_index + size(varnames_flat_integer_ptr)
+      call append_env_group(starting_index, varnames_flat_integer_ptr, &
+        "flat_integer")
     endif
 
     if(associated(varnames_flat_real_ptr)) then
-      do i = 1, size(varnames_flat_real_ptr)
-        env_varnames(starting_index + i) = varnames_flat_real_ptr(i)
-        env_groups(starting_index + i) = "flat_real"
-      enddo
-      starting_index = starting_index + size(varnames_flat_real_ptr)
+      call append_env_group(starting_index, varnames_flat_real_ptr, &
+        "flat_real")
     endif
 
     if(associated(varnames_flat_logical_ptr)) then
-      do i = 1, size(varnames_flat_logical_ptr)
-        env_varnames(starting_index + i) = varnames_flat_logical_ptr(i)
-        env_groups(starting_index + i) = "flat_logical"
-      enddo
-      starting_index = starting_index + size(varnames_flat_logical_ptr)
+      call append_env_group(starting_index, varnames_flat_logical_ptr, &
+        "flat_logical")
     endif
 
     if(associated(varnames_flatpft_real_ptr)) then
-      do i = 1, size(varnames_flatpft_real_ptr)
-        env_varnames(starting_index + i) = varnames_flatpft_real_ptr(i)
-        env_groups(starting_index + i) = "flatpft_real"
-      enddo
-      starting_index = starting_index + size(varnames_flatpft_real_ptr)
+      call append_env_group(starting_index, varnames_flatpft_real_ptr, &
+        "flatpft_real")
     endif
 
     if(associated(varnames_fullht_real_ptr)) then
-      do i = 1, size(varnames_fullht_real_ptr)
-        env_varnames(starting_index + i) = varnames_fullht_real_ptr(i)
-        env_groups(starting_index + i) = "fullht_real"
-      enddo
-      starting_index = starting_index + size(varnames_fullht_real_ptr)
+      call append_env_group(starting_index, varnames_fullht_real_ptr, &
+        "fullht_real")
     endif
 
     if(associated(varnames_fullht0_real_ptr)) then
-      do i = 1, size(varnames_fullht0_real_ptr)
-        env_varnames(starting_index + i) = varnames_fullht0_real_ptr(i)
-        env_groups(starting_index + i) = "fullht0_real"
-      enddo
-      starting_index = starting_index + size(varnames_fullht0_real_ptr)
+      call append_env_group(starting_index, varnames_fullht0_real_ptr, &
+        "fullht0_real")
     endif
 
     if(associated(varnames_fullhtp1_real_ptr)) then
-      do i = 1, size(varnames_fullhtp1_real_ptr)
-        env_varnames(starting_index + i) = varnames_fullhtp1_real_ptr(i)
-        env_groups(starting_index + i) = "fullhtp1_real"
-      enddo
-      starting_index = starting_index + size(varnames_fullhtp1_real_ptr)
+      call append_env_group(starting_index, varnames_fullhtp1_real_ptr, &
+        "fullhtp1_real")
     endif
 
     if(associated(varnames_bllev_real_ptr)) then
-      do i = 1, size(varnames_bllev_real_ptr)
-        env_varnames(starting_index + i) = varnames_bllev_real_ptr(i)
-        env_groups(starting_index + i) = "bllev_real"
-      enddo
-      starting_index = starting_index + size(varnames_bllev_real_ptr)
+      call append_env_group(starting_index, varnames_bllev_real_ptr, &
+        "bllev_real")
     endif
 
     if(associated(varnames_entlev_real_ptr)) then
-      do i = 1, size(varnames_entlev_real_ptr)
-        env_varnames(starting_index + i) = varnames_entlev_real_ptr(i)
-        env_groups(starting_index + i) = "entlev_real"
-      enddo
-      starting_index = starting_index + size(varnames_entlev_real_ptr)
+      call append_env_group(starting_index, varnames_entlev_real_ptr, &
+        "entlev_real")
     endif
 
     if(associated(varnames_land_real_ptr)) then
-      do i = 1, size(varnames_land_real_ptr)
-        env_varnames(starting_index + i) = varnames_land_real_ptr(i)
-        env_groups(starting_index + i) = "land_real"
-      enddo
-      starting_index = starting_index + size(varnames_land_real_ptr)
+      call append_env_group(starting_index, varnames_land_real_ptr, &
+        "land_real")
     endif
 
     if(associated(varnames_landtile_real_ptr)) then
-      do i = 1, size(varnames_landtile_real_ptr)
-        env_varnames(starting_index + i) = varnames_landtile_real_ptr(i)
-        env_groups(starting_index + i) = "landtile_real"
-      enddo
-      starting_index = starting_index + size(varnames_landtile_real_ptr)
+      call append_env_group(starting_index, varnames_landtile_real_ptr, &
+        "landtile_real")
     endif
 
     if(associated(varnames_landtile_logical_ptr)) then
-      do i = 1, size(varnames_landtile_logical_ptr)
-        env_varnames(starting_index + i) = varnames_landtile_logical_ptr(i)
-        env_groups(starting_index + i) = "landtile_logical"
-      enddo
-      starting_index = starting_index + size(varnames_landtile_logical_ptr)
+      call append_env_group(starting_index, varnames_landtile_logical_ptr, &
+        "landtile_logical")
     endif
 
     if(associated(varnames_landpft_real_ptr)) then
-      do i = 1, size(varnames_landpft_real_ptr)
-        env_varnames(starting_index + i) = varnames_landpft_real_ptr(i)
-        env_groups(starting_index + i) = "landpft_real"
-      enddo
-      starting_index = starting_index + size(varnames_landpft_real_ptr)
+      call append_env_group(starting_index, varnames_landpft_real_ptr, &
+        "landpft_real")
     endif
 
     if(associated(varnames_fullhtphot_real_ptr)) then
-      do i = 1, size(varnames_fullhtphot_real_ptr)
-        env_varnames(starting_index + i) = varnames_fullhtphot_real_ptr(i)
-        env_groups(starting_index + i) = "fullhtphot_real"
-      enddo
-      starting_index = starting_index + size(varnames_fullhtphot_real_ptr)
+      call append_env_group(starting_index, varnames_fullhtphot_real_ptr, &
+        "fullhtphot_real")
     endif
+
+  contains
+
+    subroutine append_env_group(s_index, group_varnames, group_name)
+
+      !> starting index for filling arrays
+      integer, intent(inout) :: s_index
+      !> list of variable names for the inputted group
+      character(len=*), intent(in) :: group_varnames(:)
+      !> Name of the group
+      character(len=*), intent(in) :: group_name
+      !> Loop index
+      integer :: i
+
+      do i = 1, size(group_varnames)
+        env_varnames(s_index + i) = group_varnames(i)
+        env_groups(s_index + i) = group_name
+      enddo
+      s_index = s_index + size(group_varnames)
+
+    endsubroutine append_env_group
 
   endsubroutine get_envgroup_varnames
 

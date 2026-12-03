@@ -23,9 +23,8 @@ contains
 
     !! Write the required inputs to a csv file, one row per input, with the
     !! columns index, type, name and group. The index counts from 1 within
-    !! each type, in UKCA's order. The group is only set for environment
-    !! fields. Call this after get_tracer_varnames, get_ntp_varnames and
-    !! get_envgroup_varnames.
+    !! each type, in UKCA's order. Call this after get_tracer_varnames,
+    !! get_ntp_varnames and get_envgroup_varnames.
 
     use box_tracer_mod, only: tracer_varnames
     use box_ntp_mod, only: ntp_varnames
@@ -47,10 +46,6 @@ contains
     integer :: unit
     !> Message for error reporting
     character(len=ukca_maxlen_message) :: error_message
-    !> Date from the date_and_time intrinsic, as ccyymmdd
-    character(len=8) :: date
-    !> Time from the date_and_time intrinsic, as hhmmss.sss
-    character(len=10) :: time
     !> Routine name for error reporting
     character(len=*), parameter :: routine_name = "write_required_inputs"
 
@@ -71,14 +66,10 @@ contains
                    trim(error_message))
     endif
 
-    call date_and_time(date=date, time=time)
-
     ! Comment lines saying where the file came from
     write(unit, '(A)') '# Required inputs for the UKCA box model'
     write(unit, '(A)') '# Written by: ukca_get_inputs'
     write(unit, '(2A)') '# Box config namelist: ', trim(namelist_path)
-    write(unit, '(12A)') '# Written at: ', date(1:4), '-', date(5:6), '-', &
-      date(7:8), 'T', time(1:2), ':', time(3:4), ':', time(5:6)
 
     write(unit, '(A)') 'index,type,name,group'
 
@@ -103,7 +94,7 @@ contains
 
   subroutine write_list(unit, type_name, names, group)
 
-    !! Write one csv row per name, with an empty group column.
+    !! Write one csv row per name.
 
     !> I/O unit number of the open output file
     integer, intent(in) :: unit
