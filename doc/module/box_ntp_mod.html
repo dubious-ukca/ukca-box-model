@@ -69,7 +69,7 @@
                   <a class="nav-link" href="../lists/namelists.html">Namelists</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="../program/ukca_box_model_main.html">Program</a>
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
                 </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
@@ -95,7 +95,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 2.4% of total for modules and submodules.">144 statements</a>
+                 title=" 2.4% of total for modules and submodules.">151 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -138,7 +138,7 @@
         <div class="list-group list-group-flush">
             <a class="list-group-item" href="../module/box_ntp_mod.html#variable-ntp_varnames">ntp_varnames</a>
             <a class="list-group-item" href="../module/box_ntp_mod.html#variable-ntp_ukca">ntp_ukca</a>
-            <a class="list-group-item" href="../module/box_ntp_mod.html#variable-mod_name~4">mod_name</a>
+            <a class="list-group-item" href="../module/box_ntp_mod.html#variable-mod_name~2">mod_name</a>
             <a class="list-group-item" href="../module/box_ntp_mod.html#variable-num_ntps">num_ntps</a>
         </div>
       </div>
@@ -190,9 +190,9 @@ UKCA box model.</p>
             <li class="list-group-item">
               <ul class="list-inline">
                   <li class="list-inline-item">ukca_api_mod</li>
-                  <li class="list-inline-item"><a href='box_debug_mod.html'>box_debug_mod</a></li>
-                  <li class="list-inline-item"><a href='ereport_mod.html'>ereport_mod</a></li>
                   <li class="list-inline-item">umprintmgr</li>
+                  <li class="list-inline-item"><a href='ereport_mod.html'>ereport_mod</a></li>
+                  <li class="list-inline-item"><a href='box_debug_mod.html'>box_debug_mod</a></li>
               </ul>
             </li>
         </ul>
@@ -220,14 +220,14 @@ UKCA box model.</p>
               <span class="anchor" id="variable-ntp_varnames"></span>
               character(len=ukca_maxlen_fieldname),
             </td>
-              <td>public,</td>
+              <td>protected,</td>
             <td>
               pointer
             </td>
             <td>::</td>
             <td><strong>ntp_varnames</strong>(:)</td>
-                <td></td>
-                <td></td>
+<td>=&gt; </td>
+                <td>null()</td>
             <td>
                 <p>Pointer to an array containing the names of the NTP variable names</p>
             </td>
@@ -252,7 +252,7 @@ are (row_length, rows, model_levels, num_ntps).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-mod_name~4"></span>
+              <span class="anchor" id="variable-mod_name~2"></span>
               character(len=*),
             </td>
               <td>public,</td>

@@ -12,7 +12,8 @@ module box_ntp_mod
   implicit none
 
   !> Pointer to an array containing the names of the NTP variable names
-  character(len=ukca_maxlen_fieldname), pointer :: ntp_varnames(:)
+  character(len=ukca_maxlen_fieldname), pointer, public, protected :: &
+    ntp_varnames(:) => null()
   !> Allocatable array to hold the values of the NTP variables. The dimensions
   !> are (row_length, rows, model_levels, num_ntps).
   real, allocatable, public :: ntp_ukca(:, :, :, :)
@@ -32,7 +33,9 @@ contains
     !! Retrieve the list of non-transported prognostic variable names from
     !! the UKCA API and store them in the ntp_varnames pointer.
 
-    !> The error code returned by the UKCA API call.
+    use box_err_codes_mod, only: box_errcode_ntp_varnames_not_assoc
+
+    !> The error code for error reporting - can be returned from ukca api
     integer :: err_code
     !> Loop index
     integer :: i
@@ -42,16 +45,27 @@ contains
     !> The routine name for error reporting returned from
     !> ukca_get_ntp_varlist.
     character(len=ukca_maxlen_procname) :: err_routine
+    !> Routine name
+    character(len=ukca_maxlen_procname), parameter :: &
+      routine = mod_name//":get_ntp_varnames"
 
     ! Initialise list pointer for safety
     nullify(ntp_varnames)
 
     ! Fetch ntp variable names from UKCA API
-    call ukca_get_ntp_varlist(ntp_varnames, err_code, &
-                              error_message=err_msg, error_routine=err_routine)
+    call ukca_get_ntp_varlist( &
+      ntp_varnames, err_code, &
+      error_message=err_msg, &
+      error_routine=err_routine)
 
     if(err_code /= 0) then
       call ereport(err_routine, err_code, err_msg)
+    endif
+
+    if(.not. associated(ntp_varnames)) then
+      err_code = box_errcode_ntp_varnames_not_assoc
+      err_msg = "Failed to retrieve NTP variable names from UKCA API"
+      call ereport(routine, err_code, err_msg)
     endif
 
     ! public variable

@@ -14,7 +14,8 @@ module box_environment_mod
   use ukca_missing_data_mod, only: imdi, rmdi
   use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan
   use ereport_mod, only: ereport
-  use ukca_api_mod, only: ukca_maxlen_procname, ukca_maxlen_message
+  use ukca_api_mod, only: ukca_maxlen_procname, ukca_maxlen_message, &
+    ukca_maxlen_fieldname
 
   implicit none
 
@@ -50,6 +51,8 @@ module box_environment_mod
   public :: update_env_from_tracers
   ! subroutine to update a tracer with values from a box environment entry
   public :: update_tracer_from_env
+  ! subroutine to get the internal ukca environment varnames and groups
+  public :: get_envgroup_varnames
 
   !> derived type for storing all ukca environmental fields
   type, public :: box_environment_type
@@ -423,6 +426,13 @@ module box_environment_mod
     real, dimension(:, :, :, :), allocatable :: photol_rates
 
   endtype box_environment_type
+
+  !> Array containing the names of the environment variables.
+  character(len=ukca_maxlen_fieldname), allocatable, public, protected :: &
+    env_varnames(:)
+  !> Array containing the groups of the environment variables.
+  character(len=ukca_maxlen_fieldname), allocatable, public, protected :: &
+    env_groups(:)
 
 contains
 
@@ -2403,6 +2413,257 @@ contains
     endif
 
   endsubroutine update_tracer_from_env
+
+  subroutine get_envgroup_varnames()
+
+    !! A routine to call ukca_get_envgroup_varlists and retrieve both the
+    !! variable names of the environments required by the box model but also
+    !! what group they belong to e.g. scalar real, flat integer, entlev_real
+    !! etc
+
+    use ukca_api_mod, only: ukca_get_envgroup_varlists
+
+    !> Pointer to the variable names of the scalar real environment group
+    character(len=ukca_maxlen_fieldname), pointer :: &
+      varnames_scalar_real_ptr(:)
+    !> Pointer to the variable names of the flat integer environment group
+    character(len=ukca_maxlen_fieldname), pointer :: &
+      varnames_flat_integer_ptr(:)
+    !> Pointer to the variable names of the flat real environment group
+    character(len=ukca_maxlen_fieldname), pointer :: &
+      varnames_flat_real_ptr(:)
+    !> Pointer to the variable names of the flat logical environment group
+    character(len=ukca_maxlen_fieldname), pointer :: &
+      varnames_flat_logical_ptr(:)
+    !> Pointer to the variable names of the flat plant functional type real
+    !> environment group
+    character(len=ukca_maxlen_fieldname), pointer :: &
+      varnames_flatpft_real_ptr(:)
+    !> Pointer to the variable names of the full height real environment group
+    character(len=ukca_maxlen_fieldname), pointer :: &
+      varnames_fullht_real_ptr(:)
+    !> Pointer to the variable names of the full height + plus an additional
+    !> height level 0 real environment group
+    character(len=ukca_maxlen_fieldname), pointer :: &
+      varnames_fullht0_real_ptr(:)
+    !> Pointer to the variable names of the full height + with an additional
+    !> level above real environment group
+    character(len=ukca_maxlen_fieldname), pointer :: &
+      varnames_fullhtp1_real_ptr(:)
+    !> Pointer to the variable names of the boundary layer level real
+    !> environment group
+    character(len=ukca_maxlen_fieldname), pointer :: &
+      varnames_bllev_real_ptr(:)
+    !> Pointer to the variable names of the entrainment level real environment
+    !> group
+    character(len=ukca_maxlen_fieldname), pointer :: &
+      varnames_entlev_real_ptr(:)
+    !> Pointer to the variable names of the land point real environment group
+    character(len=ukca_maxlen_fieldname), pointer :: &
+      varnames_land_real_ptr(:)
+    !> Pointer to the variable names of the land tile real environment group
+    character(len=ukca_maxlen_fieldname), pointer :: &
+      varnames_landtile_real_ptr(:)
+    !> Pointer to the variable names of the land tile logical environment group
+    character(len=ukca_maxlen_fieldname), pointer :: &
+      varnames_landtile_logical_ptr(:)
+    !> Pointer to the variable names of the land plant functional type real
+    !> environment group
+    character(len=ukca_maxlen_fieldname), pointer :: &
+      varnames_landpft_real_ptr(:)
+    !> Pointer to the variable names of the full height photolysis real
+    !> environment group
+    character(len=ukca_maxlen_fieldname), pointer :: &
+      varnames_fullhtphot_real_ptr(:)
+
+    !> Error code returned by ukca_get_envgroup_varlists
+    integer :: err_code
+    !> Error message returned by ukca_get_envgroup_varlists
+    character(len=ukca_maxlen_message) :: error_message
+    !> Routine reporting the error, returned by ukca_get_envgroup_varlists
+    character(len=ukca_maxlen_procname) :: error_routine
+    !> Message for error reporting
+    character(len=ukca_maxlen_message) :: err_msg
+
+    !> number of environment variable names
+    integer :: num_env_varnames
+    !> index for filling the environment variable names array
+    integer :: starting_index
+
+    err_code = 0
+
+    ! clean up env_varnames and env_groups
+    if(allocated(env_varnames)) deallocate(env_varnames)
+    if(allocated(env_groups)) deallocate(env_groups)
+
+    call ukca_get_envgroup_varlists(err_code, &
+      varnames_scalar_real_ptr, &
+      varnames_flat_integer_ptr, &
+      varnames_flat_real_ptr, &
+      varnames_flat_logical_ptr, &
+      varnames_flatpft_real_ptr, &
+      varnames_fullht_real_ptr, &
+      varnames_fullht0_real_ptr, &
+      varnames_fullhtp1_real_ptr, &
+      varnames_bllev_real_ptr, &
+      varnames_entlev_real_ptr, &
+      varnames_land_real_ptr, &
+      varnames_landtile_real_ptr, &
+      varnames_landtile_logical_ptr, &
+      varnames_landpft_real_ptr, &
+      varnames_fullhtphot_real_ptr, &
+      error_message, error_routine)
+
+    if(err_code /= 0) then
+      write(err_msg, "(2A)") "Error in ukca_get_envgroup_varlists: ", &
+        trim(error_message)
+      call ereport(trim(error_routine), err_code, err_msg)
+    endif
+
+
+    ! calculate the total number of env variables from summing length of
+    ! each group
+    num_env_varnames = 0
+    if(associated(varnames_scalar_real_ptr)) &
+      num_env_varnames = num_env_varnames + size(varnames_scalar_real_ptr)
+    if(associated(varnames_flat_integer_ptr)) &
+      num_env_varnames = num_env_varnames + size(varnames_flat_integer_ptr)
+    if(associated(varnames_flat_real_ptr)) &
+      num_env_varnames = num_env_varnames + size(varnames_flat_real_ptr)
+    if(associated(varnames_flat_logical_ptr)) &
+      num_env_varnames = num_env_varnames + size(varnames_flat_logical_ptr)
+    if(associated(varnames_flatpft_real_ptr)) &
+      num_env_varnames = num_env_varnames + size(varnames_flatpft_real_ptr)
+    if(associated(varnames_fullht_real_ptr)) &
+      num_env_varnames = num_env_varnames + size(varnames_fullht_real_ptr)
+    if(associated(varnames_fullht0_real_ptr)) &
+      num_env_varnames = num_env_varnames + size(varnames_fullht0_real_ptr)
+    if(associated(varnames_fullhtp1_real_ptr)) &
+      num_env_varnames = num_env_varnames + size(varnames_fullhtp1_real_ptr)
+    if(associated(varnames_bllev_real_ptr)) &
+      num_env_varnames = num_env_varnames + size(varnames_bllev_real_ptr)
+    if(associated(varnames_entlev_real_ptr)) &
+      num_env_varnames = num_env_varnames + size(varnames_entlev_real_ptr)
+    if(associated(varnames_land_real_ptr)) &
+      num_env_varnames = num_env_varnames + size(varnames_land_real_ptr)
+    if(associated(varnames_landtile_real_ptr)) &
+      num_env_varnames = num_env_varnames + size(varnames_landtile_real_ptr)
+    if(associated(varnames_landtile_logical_ptr)) &
+      num_env_varnames = num_env_varnames + &
+      size(varnames_landtile_logical_ptr)
+    if(associated(varnames_landpft_real_ptr)) &
+      num_env_varnames = num_env_varnames + size(varnames_landpft_real_ptr)
+    if(associated(varnames_fullhtphot_real_ptr)) &
+      num_env_varnames = num_env_varnames + &
+      size(varnames_fullhtphot_real_ptr)
+
+    ! allocate env_varnames and env_groups
+    allocate(env_varnames(num_env_varnames))
+    allocate(env_groups(num_env_varnames))
+
+    ! initialize env_varnames and env_groups to empty strings
+    env_varnames = ""
+    env_groups = ""
+
+    ! populate env_varnames and env_groups for each type of variable
+    starting_index = 0
+    if(associated(varnames_scalar_real_ptr)) then
+      call append_env_group(starting_index, varnames_scalar_real_ptr, &
+        "scalar_real")
+    endif
+
+    if(associated(varnames_flat_integer_ptr)) then
+      call append_env_group(starting_index, varnames_flat_integer_ptr, &
+        "flat_integer")
+    endif
+
+    if(associated(varnames_flat_real_ptr)) then
+      call append_env_group(starting_index, varnames_flat_real_ptr, &
+        "flat_real")
+    endif
+
+    if(associated(varnames_flat_logical_ptr)) then
+      call append_env_group(starting_index, varnames_flat_logical_ptr, &
+        "flat_logical")
+    endif
+
+    if(associated(varnames_flatpft_real_ptr)) then
+      call append_env_group(starting_index, varnames_flatpft_real_ptr, &
+        "flatpft_real")
+    endif
+
+    if(associated(varnames_fullht_real_ptr)) then
+      call append_env_group(starting_index, varnames_fullht_real_ptr, &
+        "fullht_real")
+    endif
+
+    if(associated(varnames_fullht0_real_ptr)) then
+      call append_env_group(starting_index, varnames_fullht0_real_ptr, &
+        "fullht0_real")
+    endif
+
+    if(associated(varnames_fullhtp1_real_ptr)) then
+      call append_env_group(starting_index, varnames_fullhtp1_real_ptr, &
+        "fullhtp1_real")
+    endif
+
+    if(associated(varnames_bllev_real_ptr)) then
+      call append_env_group(starting_index, varnames_bllev_real_ptr, &
+        "bllev_real")
+    endif
+
+    if(associated(varnames_entlev_real_ptr)) then
+      call append_env_group(starting_index, varnames_entlev_real_ptr, &
+        "entlev_real")
+    endif
+
+    if(associated(varnames_land_real_ptr)) then
+      call append_env_group(starting_index, varnames_land_real_ptr, &
+        "land_real")
+    endif
+
+    if(associated(varnames_landtile_real_ptr)) then
+      call append_env_group(starting_index, varnames_landtile_real_ptr, &
+        "landtile_real")
+    endif
+
+    if(associated(varnames_landtile_logical_ptr)) then
+      call append_env_group(starting_index, varnames_landtile_logical_ptr, &
+        "landtile_logical")
+    endif
+
+    if(associated(varnames_landpft_real_ptr)) then
+      call append_env_group(starting_index, varnames_landpft_real_ptr, &
+        "landpft_real")
+    endif
+
+    if(associated(varnames_fullhtphot_real_ptr)) then
+      call append_env_group(starting_index, varnames_fullhtphot_real_ptr, &
+        "fullhtphot_real")
+    endif
+
+  contains
+
+    subroutine append_env_group(s_index, group_varnames, group_name)
+
+      !> starting index for filling arrays
+      integer, intent(inout) :: s_index
+      !> list of variable names for the inputted group
+      character(len=*), intent(in) :: group_varnames(:)
+      !> Name of the group
+      character(len=*), intent(in) :: group_name
+      !> Loop index
+      integer :: i
+
+      do i = 1, size(group_varnames)
+        env_varnames(s_index + i) = group_varnames(i)
+        env_groups(s_index + i) = group_name
+      enddo
+      s_index = s_index + size(group_varnames)
+
+    endsubroutine append_env_group
+
+  endsubroutine get_envgroup_varnames
 
   elemental function is_missing(value) result(missing)
 

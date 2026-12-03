@@ -70,7 +70,7 @@
                   <a class="nav-link" href="../lists/namelists.html">Namelists</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="../program/ukca_box_model_main.html">Program</a>
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
                 </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
@@ -262,6 +262,22 @@ found. If multiple matches are found, an error is reported.</p></td>
                  <td><p>Get the current debug level of the box model.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/get_envgroup_varnames.html'>get_envgroup_varnames</a></td>
+                 <td><a href='../module/box_environment_mod.html'>box_environment_mod</a></td>
+                 <td>Subroutine</td>
+                 <td><p>A routine to call ukca_get_envgroup_varlists and retrieve both the
+variable names of the environments required by the box model but also
+what group they belong to e.g. scalar real, flat integer, entlev_real
+etc</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/get_inputs_shell.html'>get_inputs_shell</a></td>
+                 <td><a href='../module/get_inputs_shell_mod.html'>get_inputs_shell_mod</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Run the get inputs driver: read the box config namelist and make the
+required inputs file.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/get_ntp_varnames.html'>get_ntp_varnames</a></td>
                  <td><a href='../module/box_ntp_mod.html'>box_ntp_mod</a></td>
                  <td>Subroutine</td>
@@ -305,6 +321,13 @@ minimum level.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/next_argument.html'>next_argument</a></td>
+                 <td><a href='../program/ukca_get_inputs_main.html'>ukca_get_inputs_main</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Advance past an option and read its value, stopping with an error if
+the option is the last argument.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/next_argument~2.html'>next_argument</a></td>
                  <td><a href='../program/ukca_box_model_main.html'>ukca_box_model_main</a></td>
                  <td>Subroutine</td>
                  <td><p>Advance past an option and read its value, stopping with an error if
@@ -348,7 +371,7 @@ by the photolysis code.</p></td>
                  <td><p>Print the current model date and time in a human-readable format.</p></td>
                </tr>
 			   <tr>
-                 <td><a href='../interface/print_field~2.html'>print_field</a></td>
+                 <td><a href='../interface/print_field.html'>print_field</a></td>
                  <td><a href='../module/box_environment_mod.html'>box_environment_mod</a></td>
                  <td>Interface</td>
                  <td></td>
@@ -368,6 +391,12 @@ warn about any required field that has not been set.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/print_usage.html'>print_usage</a></td>
+                 <td><a href='../program/ukca_get_inputs_main.html'>ukca_get_inputs_main</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Print the command line usage.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/print_usage~2.html'>print_usage</a></td>
                  <td><a href='../program/ukca_box_model_main.html'>ukca_box_model_main</a></td>
                  <td>Subroutine</td>
                  <td><p>Print the command line usage.</p></td>
@@ -377,7 +406,7 @@ warn about any required field that has not been set.</p></td>
                  <td><a href='../module/box_config_mod.html'>box_config_mod</a></td>
                  <td>Subroutine</td>
                  <td><p>Reads the box model configuration from a user-provided namelist file and
-stores the configuration in a box_config_type type.</p></td>
+stores the configuration in a box_config_type type.</p><a href="../proc/read_box_config.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/read_box_environment_nml.html'>read_box_environment_nml</a></td>
@@ -396,6 +425,12 @@ after ukca_setup() has been called.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/report_usage_error.html'>report_usage_error</a></td>
+                 <td><a href='../program/ukca_get_inputs_main.html'>ukca_get_inputs_main</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Print the command line usage, then stop with an error.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/report_usage_error~2.html'>report_usage_error</a></td>
                  <td><a href='../program/ukca_box_model_main.html'>ukca_box_model_main</a></td>
                  <td>Subroutine</td>
                  <td><p>Print the command line usage, then stop with an error.</p></td>
@@ -478,6 +513,15 @@ chemistry scheme.</p></td>
                  <td><a href='../module/box_config_validator_mod.html'>box_config_validator_mod</a></td>
                  <td>Subroutine</td>
                  <td><p>Validate the inputted configuration</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/write_required_inputs.html'>write_required_inputs</a></td>
+                 <td><a href='../module/get_inputs_io_mod.html'>get_inputs_io_mod</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Write the required inputs to a csv file, one row per input, with the
+columns index, type, name and group. The index counts from 1 within
+each type, in UKCA's order. Call this after get_tracer_varnames,
+get_ntp_varnames and get_envgroup_varnames.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/write_tracer_output.html'>write_tracer_output</a></td>

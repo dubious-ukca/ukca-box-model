@@ -18,6 +18,8 @@ module box_err_codes_mod
   integer, parameter :: box_errcode_env_namelist = 104
   !> Error code for issues related to the box config namelist
   integer, parameter :: box_errcode_config_namelist = 105
+  !> Error code for IO issues associated with the get inputs functionality
+  integer, parameter :: box_errcode_io_get_inputs = 181
 
   ! Error codes for issues with box model arrays
   !> Error code for generic issues with the NTP array
@@ -30,6 +32,10 @@ module box_err_codes_mod
   integer, parameter :: box_errcode_tracer_not_found = 204
   !> Error code for duplicate ntp variable name in ntp array
   integer, parameter :: box_errcode_duplicate_ntp = 205
+  !> Error code for tracer varnames not associated
+  integer, parameter :: box_errcode_tracer_varnames_not_assoc = 206
+  !> Error code for ntp varnames not associated
+  integer, parameter :: box_errcode_ntp_varnames_not_assoc = 207
 
   ! Error codes for configuration issues
   !> Error code for configuration values out of range

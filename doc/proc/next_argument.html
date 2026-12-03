@@ -69,7 +69,7 @@
                   <a class="nav-link" href="../lists/namelists.html">Namelists</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="../program/ukca_box_model_main.html">Program</a>
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
                 </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
@@ -100,15 +100,15 @@
 
             <li class="list-inline-item" id="source-file">
               <i class="fa fa-code"></i>
-              <a href="../src/ukca_box_model_main.F90"> Source File</a>
+              <a href="../src/ukca_get_inputs_main.F90"> Source File</a>
             </li>
         </ul>
       </div>
       <div class="col">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb justify-content-end mb-0">
-                <li class="breadcrumb-item"><a href='../sourcefile/ukca_box_model_main.f90.html'>ukca_box_model_main.F90</a></li>
-                <li class="breadcrumb-item"><a href='../program/ukca_box_model_main.html'>ukca_box_model_main</a></li>
+                <li class="breadcrumb-item"><a href='../sourcefile/ukca_get_inputs_main.f90.html'>ukca_get_inputs_main.F90</a></li>
+                <li class="breadcrumb-item"><a href='../program/ukca_get_inputs_main.html'>ukca_get_inputs_main</a></li>
             <li class="breadcrumb-item active" aria-current="page">next_argument</li>
           </ol>
         </nav>
@@ -156,7 +156,7 @@
     </div>
     
     <div class="col-md-9" id='text'>
-    <h2> subroutine next_argument(i, value)  
+    <h2> subroutine next_argument(arg_index, value)  
 </h2>
     
 
@@ -177,7 +177,7 @@ the option is the last argument.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-i~29"></span>
+              <span class="anchor" id="variable-arg_index"></span>
               integer,
             </td>
 <td>intent(inout)</td>
@@ -185,14 +185,14 @@ the option is the last argument.</p>
               
             </td>
             <td>::</td>
-            <td><strong>i</strong></td>
+            <td><strong>arg_index</strong></td>
             <td>
                 <p>Index of the option; on return, the index of its value</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~34"></span>
+              <span class="anchor" id="variable-value"></span>
               character(len=256),
             </td>
 <td>intent(out)</td>
