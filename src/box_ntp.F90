@@ -12,7 +12,8 @@ module box_ntp_mod
   implicit none
 
   !> Pointer to an array containing the names of the NTP variable names
-  character(len=ukca_maxlen_fieldname), pointer :: ntp_varnames(:)
+  character(len=ukca_maxlen_fieldname), pointer, public, protected :: &
+    ntp_varnames(:)
   !> Allocatable array to hold the values of the NTP variables. The dimensions
   !> are (row_length, rows, model_levels, num_ntps).
   real, allocatable, public :: ntp_ukca(:, :, :, :)

@@ -312,13 +312,11 @@ endif()
 
 if(BUILD_BOX_MODEL)
 
-# Box model source files (explicitly listed)
-set(BOX_MODEL_SOURCES
+# Box model source files shared by both executables (explicitly listed)
+set(BOX_COMMON_SOURCES
   box_err_codes.F90
   box_const.F90
   box_config.F90
-  box_shell.F90
-  ukca_box_model_main.F90
   box_debug.F90
   box_dump.F90
   ukca_internal_dump.F90
@@ -334,11 +332,11 @@ set(BOX_MODEL_SOURCES
   box_config_validator.F90
   )
 
-# Create box model executable
-add_executable(ukca_box_model ${BOX_MODEL_SOURCES})
+set(BOX_MODEL_SOURCES ${BOX_COMMON_SOURCES} box_shell.F90 ukca_box_model_main.F90)
+set(GET_INPUTS_SOURCES ${BOX_COMMON_SOURCES} get_inputs_io.F90 get_inputs_shell.F90 ukca_get_inputs_main.F90)
 
-# Set compile options for box model
-target_compile_options(ukca_box_model PRIVATE
+# Compile options for the box model executables
+set(BOX_COMPILE_OPTIONS
   -fdefault-integer-8
   -O0
   -g
@@ -371,7 +369,11 @@ target_compile_options(ukca_box_model PRIVATE
   -Wno-error=maybe-uninitialized
 )
 
-# Link UKCA library to box model
+# Two executables: ukca_box_model runs the box model, and ukca_get_inputs
+# lists the inputs a box config needs. Each compiles the shared sources itself.
+add_executable(ukca_box_model ${BOX_MODEL_SOURCES})
+add_executable(ukca_get_inputs ${GET_INPUTS_SOURCES})
+
 if(UKCA_USE_EXTERNAL_LIBRARY)
   find_library(UKCA_STANDALONE_LIBRARY
     NAMES ukca_standalone
@@ -381,25 +383,43 @@ if(UKCA_USE_EXTERNAL_LIBRARY)
   if(NOT UKCA_EXTERNAL_MODULE_DIR)
     message(FATAL_ERROR "UKCA_EXTERNAL_MODULE_DIR must be set when UKCA_USE_EXTERNAL_LIBRARY=ON")
   endif()
-
-  target_include_directories(ukca_box_model
-    PRIVATE ${UKCA_EXTERNAL_MODULE_DIR}
-  )
-
-  target_link_libraries(ukca_box_model
-    PRIVATE ${UKCA_STANDALONE_LIBRARY}
-  )
 else()
   if(NOT BUILD_UKCA_LIBRARY)
     message(FATAL_ERROR "BUILD_UKCA_LIBRARY must be ON unless UKCA_USE_EXTERNAL_LIBRARY is enabled")
   endif()
-
-  target_link_libraries(ukca_box_model
-    PRIVATE ukca_standalone
-  )
 endif()
 
-install(TARGETS ukca_box_model
+foreach(box_target ukca_box_model ukca_get_inputs)
+  # Each target writes its own copies of the shared modules, so give each its
+  # own module directory to stop parallel builds racing on the .mod files
+  set_target_properties(${box_target} PROPERTIES
+    Fortran_MODULE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/mod/${box_target}
+  )
+
+  target_compile_options(${box_target} PRIVATE ${BOX_COMPILE_OPTIONS})
+
+  # Link UKCA library to the executable
+  if(UKCA_USE_EXTERNAL_LIBRARY)
+    target_include_directories(${box_target}
+      PRIVATE ${UKCA_EXTERNAL_MODULE_DIR}
+    )
+
+    target_link_libraries(${box_target}
+      PRIVATE ${UKCA_STANDALONE_LIBRARY}
+    )
+  else()
+    # ukca_standalone writes its modules to the global module directory
+    target_include_directories(${box_target}
+      PRIVATE ${CMAKE_Fortran_MODULE_DIRECTORY}
+    )
+
+    target_link_libraries(${box_target}
+      PRIVATE ukca_standalone
+    )
+  endif()
+endforeach()
+
+install(TARGETS ukca_box_model ukca_get_inputs
   RUNTIME DESTINATION bin
 )
 

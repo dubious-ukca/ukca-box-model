@@ -104,26 +104,26 @@ program ukca_box_model_main
 
 contains
 
-  subroutine next_argument(i, value)
+  subroutine next_argument(index, value)
 
     !! Advance past an option and read its value, stopping with an error if
     !! the option is the last argument.
 
     !> Index of the option; on return, the index of its value
-    integer, intent(inout) :: i
+    integer, intent(inout) :: index
     !> The option's value
     character(len=256), intent(out) :: value
     !> The option itself, for the error message
     character(len=256) :: option
 
-    call get_command_argument(i, option)
-    if(i == command_argument_count()) then
+    call get_command_argument(index, option)
+    if(index == command_argument_count()) then
       write(err_msg, "(2A)") trim(option), " option requires a value"
       call report_usage_error(err_msg)
     endif
 
-    i = i + 1
-    call get_command_argument(i, value)
+    index = index + 1
+    call get_command_argument(index, value)
 
   endsubroutine next_argument
 
