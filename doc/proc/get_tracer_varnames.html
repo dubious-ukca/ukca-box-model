@@ -69,7 +69,7 @@
                   <a class="nav-link" href="../lists/namelists.html">Namelists</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="../program/ukca_box_model_main.html">Program</a>
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
                 </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
@@ -95,7 +95,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 0.6% of total for procedures.">18 statements</a>
+                 title=" 0.8% of total for procedures.">25 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -159,7 +159,19 @@
     <div class="col-md-9" id='text'>
     <h2>public  subroutine get_tracer_varnames()  
 </h2>
-    
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='../module/box_err_codes_mod.html'>box_err_codes_mod</a></li>
+              </ul>
+            </li>
+        </ul>
+      </div>
+    </div>
+
 
     <p>Retrieve the list of tracer variable names from the UKCA API and store
 them in the tracer_varnames pointer.</p>

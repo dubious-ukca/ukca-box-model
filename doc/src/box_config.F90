@@ -450,10 +450,14 @@ module box_config_mod
 
 contains
 
-  subroutine read_box_config(filename, cfg)
+  subroutine read_box_config(filename, cfg, check_input_files)
 
     !! Reads the box model configuration from a user-provided namelist file and
     !! stores the configuration in a box_config_type type.
+
+    !! The default behaviour for checking input files is true - perform the
+    !! check unless specified otherwise. The checks are whether the file
+    !! exists
 
     use box_debug_mod, only: is_debug_level
     use box_err_codes_mod, only: box_errcode_config_namelist
@@ -461,8 +465,12 @@ contains
 
     !> Name of the namelist file to read
     character(len=*), intent(in)  :: filename
+    !> Whether to check input files
+    logical, optional, intent(in) :: check_input_files
     !> The resulting box model configuration read from the namelist file
     type(box_config_type), intent(out) :: cfg
+    !> Whether to check input files
+    logical :: l_check_input_files
     !> Routine name for logging and error reporting
     character(len=ukca_maxlen_procname), parameter :: &
       routine_name = mod_name//":read_box_config"
@@ -1098,6 +1106,13 @@ contains
       fastjx_prescutoff, &
       l_offline_photol
 
+
+    if(present(check_input_files)) then
+      l_check_input_files = check_input_files
+    else
+      l_check_input_files = .true.
+    endif
+
     ! general integer defaults
     env_log_step = 1
     i_ageair_reset_method = 1
@@ -1628,11 +1643,13 @@ contains
       resolve_path(offline_photol_rates_file, filename)
     cfg%output_dir = output_dir
 
-    ! stop now, rather than part way through setup, if an input is missing
-    call check_input_file(cfg%environment_data_file, "environment_data_file")
-    call check_input_file(cfg%initial_tracer_file, "initial_tracer_file")
-    call check_input_file(cfg%initial_ntp_file, "initial_ntp_file")
-    call check_output_dir(cfg%output_dir)
+    if (l_check_input_files) then
+      ! stop now, rather than part way through setup, if an input is missing
+      call check_input_file(cfg%environment_data_file, "environment_data_file")
+      call check_input_file(cfg%initial_tracer_file, "initial_tracer_file")
+      call check_input_file(cfg%initial_ntp_file, "initial_ntp_file")
+      call check_output_dir(cfg%output_dir)
+    endif
 
     ! set the options that are derived from the ones read above
     call infer_config_options(cfg)

@@ -69,7 +69,7 @@
                   <a class="nav-link" href="../lists/namelists.html">Namelists</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="../program/ukca_box_model_main.html">Program</a>
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
                 </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
@@ -95,7 +95,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title="26.3% of total for modules and submodules.">1586 statements</a>
+                 title="27.1% of total for modules and submodules.">1699 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -136,7 +136,9 @@
       </a>
       <div id="vars-0" class="collapse">
         <div class="list-group list-group-flush">
-            <a class="list-group-item" href="../module/box_environment_mod.html#variable-mod_name~12">mod_name</a>
+            <a class="list-group-item" href="../module/box_environment_mod.html#variable-mod_name~14">mod_name</a>
+            <a class="list-group-item" href="../module/box_environment_mod.html#variable-env_varnames">env_varnames</a>
+            <a class="list-group-item" href="../module/box_environment_mod.html#variable-env_groups">env_groups</a>
         </div>
       </div>
     </div>
@@ -188,6 +190,7 @@
             <a class="list-group-item" href="../module/box_environment_mod.html#proc-derive_env_variables">derive_env_variables</a>
             <a class="list-group-item" href="../module/box_environment_mod.html#proc-update_env_from_tracers">update_env_from_tracers</a>
             <a class="list-group-item" href="../module/box_environment_mod.html#proc-update_tracer_from_env">update_tracer_from_env</a>
+            <a class="list-group-item" href="../module/box_environment_mod.html#proc-get_envgroup_varnames">get_envgroup_varnames</a>
         </div>
       </div>
     </div>
@@ -216,15 +219,15 @@ information from the box model into the main UKCA model.</p>
         <ul class="list-group list-group-flush">
             <li class="list-group-item">
               <ul class="list-inline">
-                  <li class="list-inline-item"><a href='box_const_mod.html'>box_const_mod</a></li>
-                  <li class="list-inline-item">umprintmgr</li>
-                  <li class="list-inline-item">ukca_missing_data_mod</li>
                   <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/ieee_arithmetic'>ieee_arithmetic</a></li>
+                  <li class="list-inline-item"><a href='box_const_mod.html'>box_const_mod</a></li>
+                  <li class="list-inline-item"><a href='box_internal_ukca_config_mod.html'>box_internal_ukca_config_mod</a></li>
+                  <li class="list-inline-item"><a href='ereport_mod.html'>ereport_mod</a></li>
+                  <li class="list-inline-item">ukca_missing_data_mod</li>
                   <li class="list-inline-item"><a href='box_debug_mod.html'>box_debug_mod</a></li>
+                  <li class="list-inline-item">umprintmgr</li>
                   <li class="list-inline-item"><a href='box_jules_mod.html'>box_jules_mod</a></li>
                   <li class="list-inline-item">ukca_api_mod</li>
-                  <li class="list-inline-item"><a href='ereport_mod.html'>ereport_mod</a></li>
-                  <li class="list-inline-item"><a href='box_internal_ukca_config_mod.html'>box_internal_ukca_config_mod</a></li>
               </ul>
             </li>
         </ul>
@@ -249,7 +252,7 @@ information from the box model into the main UKCA model.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-mod_name~12"></span>
+              <span class="anchor" id="variable-mod_name~14"></span>
               character(len=*),
             </td>
               <td>public,</td>
@@ -262,6 +265,40 @@ parameter
                 <td>&#34;box_environment_mod&#34;</td>
             <td>
                 <p>Module name for logging and error reporting</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-env_varnames"></span>
+              character(len=ukca_maxlen_fieldname),
+            </td>
+              <td>protected,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>env_varnames</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+                <p>Array containing the names of the environment variables.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-env_groups"></span>
+              character(len=ukca_maxlen_fieldname),
+            </td>
+              <td>protected,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>env_groups</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+                <p>Array containing the groups of the environment variables.</p>
             </td>
         </tr>
     </tbody>
@@ -300,7 +337,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-label~5"></span>
+              <span class="anchor" id="variable-label~6"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -315,7 +352,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~25"></span>
+              <span class="anchor" id="variable-value~29"></span>
               real,
             </td>
 <td>intent(in)</td>
@@ -368,7 +405,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-label~6"></span>
+              <span class="anchor" id="variable-label~7"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -383,7 +420,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~26"></span>
+              <span class="anchor" id="variable-value~30"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -436,7 +473,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-label~7"></span>
+              <span class="anchor" id="variable-label~8"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -451,7 +488,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~27"></span>
+              <span class="anchor" id="variable-value~31"></span>
               logical,
             </td>
 <td>intent(in)</td>
@@ -535,7 +572,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-sin_declination"></span>
+              <span class="anchor" id="variable-sin_declination~2"></span>
               real,
             </td>
               <td>public</td>
@@ -1351,7 +1388,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-eta_theta_levels"></span>
+              <span class="anchor" id="variable-eta_theta_levels~4"></span>
               real,
             </td>
               <td>public,</td>
@@ -1470,7 +1507,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-tan_latitude"></span>
+              <span class="anchor" id="variable-tan_latitude~2"></span>
               real,
             </td>
               <td>public,</td>
@@ -3233,7 +3270,7 @@ air (kg/kg) {UM:00115}</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-r_theta_levels"></span>
+              <span class="anchor" id="variable-r_theta_levels~4"></span>
               real,
             </td>
               <td>public,</td>
@@ -3250,7 +3287,7 @@ air (kg/kg) {UM:00115}</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-r_rho_levels"></span>
+              <span class="anchor" id="variable-r_rho_levels~4"></span>
               real,
             </td>
               <td>public,</td>
@@ -3318,7 +3355,7 @@ air (kg/kg) {UM:00115}</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-photol_rates"></span>
+              <span class="anchor" id="variable-photol_rates~2"></span>
               real,
             </td>
               <td>public,</td>
@@ -3370,7 +3407,7 @@ deferred-shape arrays can be allocated.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-env~2"></span>
+              <span class="anchor" id="variable-env~5"></span>
               type(<a href='../type/box_environment_type.html'>box_environment_type</a>),
             </td>
 <td>intent(out)</td>
@@ -3412,7 +3449,7 @@ the box model.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-filename~6"></span>
+              <span class="anchor" id="variable-filename~7"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -3427,7 +3464,7 @@ the box model.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-env~3"></span>
+              <span class="anchor" id="variable-env~6"></span>
               type(<a href='../type/box_environment_type.html'>box_environment_type</a>),
             </td>
 <td>intent(inout)</td>
@@ -3470,7 +3507,7 @@ by the photolysis code.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-env~4"></span>
+              <span class="anchor" id="variable-env~7"></span>
               type(<a href='../type/box_environment_type.html'>box_environment_type</a>),
             </td>
 <td>intent(in)</td>
@@ -3526,7 +3563,7 @@ uses when solving chemistry.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-env~5"></span>
+              <span class="anchor" id="variable-env~8"></span>
               type(<a href='../type/box_environment_type.html'>box_environment_type</a>),
             </td>
 <td>intent(in)</td>
@@ -3568,7 +3605,7 @@ store the results in the same environment type.</p><a href="../proc/derive_env_v
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-env~6"></span>
+              <span class="anchor" id="variable-env~9"></span>
               type(<a href='../type/box_environment_type.html'>box_environment_type</a>),
             </td>
 <td>intent(inout)</td>
@@ -3728,6 +3765,22 @@ chemistry scheme.</p>
     </tbody>
   </table>
 
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-get_envgroup_varnames"></span> <h3>public  subroutine <a href='../proc/get_envgroup_varnames.html'>get_envgroup_varnames</a>()  
+</h3></div>
+    <div class="card-body">
+          
+  <p>A routine to call ukca_get_envgroup_varlists and retrieve both the
+variable names of the environments required by the box model but also
+what group they belong to e.g. scalar real, flat integer, entlev_real
+etc</p>
+
+  <h4>Arguments</h4>
+    <em>None</em>
 
     </div>
   </div>

@@ -69,7 +69,7 @@
                   <a class="nav-link" href="../lists/namelists.html">Namelists</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="../program/ukca_box_model_main.html">Program</a>
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
                 </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
@@ -95,7 +95,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 0.4% of total for modules and submodules.">23 statements</a>
+                 title=" 0.4% of total for modules and submodules.">26 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -141,11 +141,14 @@
             <a class="list-group-item" href="../module/box_err_codes_mod.html#variable-box_errcode_io_photol_offline">box_errcode_io_photol_offline</a>
             <a class="list-group-item" href="../module/box_err_codes_mod.html#variable-box_errcode_env_namelist">box_errcode_env_namelist</a>
             <a class="list-group-item" href="../module/box_err_codes_mod.html#variable-box_errcode_config_namelist">box_errcode_config_namelist</a>
+            <a class="list-group-item" href="../module/box_err_codes_mod.html#variable-box_errcode_io_get_inputs">box_errcode_io_get_inputs</a>
             <a class="list-group-item" href="../module/box_err_codes_mod.html#variable-box_errcode_ntp">box_errcode_ntp</a>
             <a class="list-group-item" href="../module/box_err_codes_mod.html#variable-box_errcode_duplicate_species">box_errcode_duplicate_species</a>
             <a class="list-group-item" href="../module/box_err_codes_mod.html#variable-box_errcode_tracer_allocation">box_errcode_tracer_allocation</a>
             <a class="list-group-item" href="../module/box_err_codes_mod.html#variable-box_errcode_tracer_not_found">box_errcode_tracer_not_found</a>
             <a class="list-group-item" href="../module/box_err_codes_mod.html#variable-box_errcode_duplicate_ntp">box_errcode_duplicate_ntp</a>
+            <a class="list-group-item" href="../module/box_err_codes_mod.html#variable-box_errcode_tracer_varnames_not_assoc">box_errcode_tracer_varnames_not_assoc</a>
+            <a class="list-group-item" href="../module/box_err_codes_mod.html#variable-box_errcode_ntp_varnames_not_assoc">box_errcode_ntp_varnames_not_assoc</a>
             <a class="list-group-item" href="../module/box_err_codes_mod.html#variable-box_errcode_config_range">box_errcode_config_range</a>
             <a class="list-group-item" href="../module/box_err_codes_mod.html#variable-box_errcode_not_implemented">box_errcode_not_implemented</a>
             <a class="list-group-item" href="../module/box_err_codes_mod.html#variable-box_errcode_command_line">box_errcode_command_line</a>
@@ -290,6 +293,23 @@ parameter
         </tr>
         <tr>
             <td>
+              <span class="anchor" id="variable-box_errcode_io_get_inputs"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>box_errcode_io_get_inputs</strong></td>
+<td> =</td>
+                <td>181</td>
+            <td>
+                <p>Error code for IO issues associated with the get inputs functionality</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
               <span class="anchor" id="variable-box_errcode_ntp"></span>
               integer,
             </td>
@@ -371,6 +391,40 @@ parameter
                 <td>205</td>
             <td>
                 <p>Error code for duplicate ntp variable name in ntp array</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-box_errcode_tracer_varnames_not_assoc"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>box_errcode_tracer_varnames_not_assoc</strong></td>
+<td> =</td>
+                <td>206</td>
+            <td>
+                <p>Error code for tracer varnames not associated</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-box_errcode_ntp_varnames_not_assoc"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>box_errcode_ntp_varnames_not_assoc</strong></td>
+<td> =</td>
+                <td>207</td>
+            <td>
+                <p>Error code for ntp varnames not associated</p>
             </td>
         </tr>
         <tr>
