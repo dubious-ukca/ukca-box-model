@@ -18,6 +18,8 @@ module box_err_codes_mod
   integer, parameter :: box_errcode_env_namelist = 104
   !> Error code for issues related to the box config namelist
   integer, parameter :: box_errcode_config_namelist = 105
+  !> Error code for required environment fields that have not been set
+  integer, parameter :: box_errcode_env_missing = 106
   !> Error code for IO issues associated with the get inputs functionality
   integer, parameter :: box_errcode_io_get_inputs = 181
 

@@ -53,6 +53,8 @@ module box_environment_mod
   public :: update_tracer_from_env
   ! subroutine to get the internal ukca environment varnames and groups
   public :: get_envgroup_varnames
+  ! function to check whether a real value is the missing data value
+  public :: is_missing
 
   !> derived type for storing all ukca environmental fields
   type, public :: box_environment_type
@@ -2176,8 +2178,7 @@ contains
     use box_const_mod, only: sclht, earth_radius, row_length, rows, &
                              model_levels, earth_pref, kappa, &
                              const_pi_over_180, c_virtual, earth_r
-    use box_err_codes_mod, only: box_errcode_non_phys_calc, &
-                                 box_errcode_env_namelist
+    use box_err_codes_mod, only: box_errcode_non_phys_calc
     use box_debug_mod, only: is_debug_level
 
     !> the box model environment from which fields will be derived and set in
@@ -2238,22 +2239,8 @@ contains
                    real_to_string(env%pstar(1, 1)), src="derive_env_variables")
     endif
 
-    ! both pressures are needed, and if both were missing (rmdi) their ratio
-    ! would be 1 and pass the check below
-    if(is_missing(env%pstar(1, 1)) .or. &
-       is_missing(env%p_theta_levels(1, 1, 1))) then
-      write(err_msg, "(A)") "pstar and p_theta_levels must both be set in "// &
-        "the environment namelist, to derive the altitude and other fields."
-      err_code = box_errcode_env_namelist
-      call ereport('derive_env_variables', err_code, err_msg)
-    endif
-
-    ! theta is needed to derive t_theta_levels below
-    if(is_missing(env%theta(1, 1, 1))) then
-      write(err_msg, "(A)") "theta must be set in the environment namelist."
-      err_code = box_errcode_env_namelist
-      call ereport('derive_env_variables', err_code, err_msg)
-    endif
+    ! pstar, p_theta_levels and theta are checked as set by
+    ! validate_environment_inputs before this is called
 
     ratio = env%p_theta_levels(1, 1, 1) / env%pstar(1, 1)
     if(ratio <= 0.) then

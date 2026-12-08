@@ -61,7 +61,9 @@ contains
 
     use box_debug_mod, only: is_debug_level
 
-    use box_config_validator_mod, only: validate_config
+    use box_config_validator_mod, only: validate_config, &
+                                        validate_environment_inputs, &
+                                        validate_environment
 
     use ukca_internal_dump_mod, only: ukca_dump_on, &
                                       dump_ukca_internal_config, &
@@ -133,6 +135,9 @@ contains
     call umPrint(umMessage, src=mod_name)
     call read_box_environment_nml(trim(cfg%environment_data_file), env)
 
+    ! stop if the environment namelist is missing fields the config needs
+    call validate_environment_inputs(cfg, env)
+
     ! derive the environment variables from the namelist values, e.g. calculate
     ! the solar declination and equation of time from the date and time
     call derive_env_variables(env)
@@ -186,6 +191,10 @@ contains
 
       ! a call to set the internal ukca environment from the box environment
       call set_box_environment(env)
+
+      ! stop if any field UKCA requires has not been set, once the first
+      ! step's solar position and photolysis rates are in the environment
+      if(t == 1) call validate_environment(cfg)
 
       ! the environment's q is the master copy of water vapour, as in the UM:
       ! UKCA's H2O tracer (if it has one) is reset from q before every step.
