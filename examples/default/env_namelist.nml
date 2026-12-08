@@ -2,7 +2,7 @@
   z_top_of_model = 150000.
   latitude   = 30.
   longitude  = 0.
-  t_theta_levels = 288.14999999999998
+  theta = 288.15
   land_sea_mask = .TRUE.
   tstar = 288.15
   zbl = 1000.0

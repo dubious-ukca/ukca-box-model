@@ -832,7 +832,7 @@ contains
             area_cloud_fraction, &
             cloud_frac, cloud_liq_frac, &
             p_layer_boundaries, &
-            p_theta_levels, t_theta_levels, &
+            p_theta_levels, theta, &
             rhokh_rdz, dtrdz, we_lim, t_frac, zrzi, &
             we_lim_dsc, t_frac_dsc, zrzi_dsc, stcon, &
             ls_rain3d, ls_snow3d, autoconv, &
@@ -856,7 +856,7 @@ contains
     namelist /core_environment/ z_top_of_model, latitude, longitude, tstar, &
       zbl, rough_length, seaice_frac, pstar, u_s, conv_cloud_base, &
       conv_cloud_top, land_sea_mask, q, qcf, rho_r2, qcl, cloud_frac, &
-      p_layer_boundaries, p_theta_levels, t_theta_levels, &
+      p_layer_boundaries, p_theta_levels, theta, &
       ls_rain3d, ls_snow3d, pv_on_theta_mlevs, conv_rain3d, conv_snow3d, &
       co2_interactive, grid_volume, grid_airmass, rel_humid_frac, &
       rel_humid_frac_clr, qsvp
@@ -1019,7 +1019,7 @@ contains
     cloud_liq_frac = rmdi
     p_layer_boundaries = rmdi
     p_theta_levels = rmdi
-    t_theta_levels = rmdi
+    theta = rmdi
     rhokh_rdz = rmdi
     dtrdz = rmdi
     we_lim = rmdi
@@ -1242,7 +1242,7 @@ contains
     env%cloud_liq_frac = cloud_liq_frac
     env%p_layer_boundaries = p_layer_boundaries
     env%p_theta_levels = p_theta_levels
-    env%t_theta_levels = t_theta_levels
+    env%theta = theta
     env%rhokh_rdz = rhokh_rdz
     env%dtrdz = dtrdz
     env%we_lim = we_lim
@@ -2248,6 +2248,13 @@ contains
       call ereport('derive_env_variables', err_code, err_msg)
     endif
 
+    ! theta is needed to derive t_theta_levels below
+    if(is_missing(env%theta(1, 1, 1))) then
+      write(err_msg, "(A)") "theta must be set in the environment namelist."
+      err_code = box_errcode_env_namelist
+      call ereport('derive_env_variables', err_code, err_msg)
+    endif
+
     ratio = env%p_theta_levels(1, 1, 1) / env%pstar(1, 1)
     if(ratio <= 0.) then
 
@@ -2292,9 +2299,13 @@ contains
     env%exner_theta_levels = exner_theta_levels
     env%exner_rho_levels = exner_rho_levels
 
-    ! Calculate theta from T, p and exner:
-    theta(1, 1, 1) = env%t_theta_levels(1, 1, 1) / exner_theta_levels(1, 1, 1)
+    ! Calculate T from theta and exner:
+    theta(1, 1, 1) = env%theta(1, 1, 1)
+    env%t_theta_levels = theta(1, 1, 1) * exner_theta_levels(1, 1, 1)
     if(is_debug_level(minimum_debug)) then
+      call umPrint("DEBUG: t_theta_levels(1,1,1): "// &
+                   real_to_string(env%t_theta_levels(1, 1, 1)), &
+                   src="derive_env_variables")
       call umPrint("DEBUG: theta(1,1,1): "//real_to_string(theta(1, 1, 1)), &
                    src="derive_env_variables")
     endif

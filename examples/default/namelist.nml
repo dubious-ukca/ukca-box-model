@@ -16,7 +16,7 @@ start_second=0
 l_cal360=.true.
 l_param_conv=.false.
 l_zon_av_ozone=.false.
-l_timer=.ture.
+l_timer=.true.
 l_chem_environ_gas_scalars=.true.
 &end
 
